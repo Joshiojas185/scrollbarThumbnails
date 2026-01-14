@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Gallery</title>
+  <style>
+    body { font-family: sans-serif; background: #0f0f0f; color: #fff; padding: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: #181818; border-radius: 8px; overflow: hidden; border: 1px solid #333; transition: 0.2s; }
+    .card:hover { transform: translateY(-5px); border-color: #f00; }
+    .card img { width: 100%; height: 160px; object-fit: cover; background: #000; }
+    .info { padding: 15px; }
+    a { text-decoration: none; color: #007bff; display: block; font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Video Gallery</h1>
+  <div class="grid" id="gallery"></div>
+  <script>
+    const BACKEND_URL = 'http://localhost:3000'
+    fetch('api/videos').then(res => res.json()).then(videos => {
+      const container = document.getElementById('gallery');
+      videos.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        // Use first sprite as preview
+        const preview = `/uploads/${v.sprite_path}/sprite_0.png`;
+
+        card.innerHTML = `
+          <img src="${preview}" onerror="this.src='https://placehold.co/160x90?text=No+Preview'">
+          <div class="info">
+            <strong>Job ID: ${v.id}</strong>
+            <a href="index.html?video=${v.video_path}&vtt=${v.vtt_path}">Play Video</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
